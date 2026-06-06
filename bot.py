@@ -12,26 +12,23 @@ from aiogram.types import (
     FSInputFile,
 )
 from aiogram.exceptions import TelegramBadRequest
-from config import BOT_TOKEN, CHANNELS, FILE_PATH, FILE_CAPTION, WELCOME_MESSAGE
+from aiogram.client.session.aiohttp import AiohttpSession
+from config import BOT_TOKEN, CHANNELS, FILE_PATH, FILE_CAPTION, WELCOME_MESSAGE, PROXY_URL
 
-# ─── Logging ────────────────────────────────────────────────────────────────
+# ─── Logging ─────────────────────────────────────────────────────────────────
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
 )
 logger = logging.getLogger(__name__)
 
-# ─── Bot & Dispatcher ────────────────────────────────────────────────────────
-bot = Bot(token=BOT_TOKEN)
+# ─── Dispatcher (global) ─────────────────────────────────────────────────────
 dp = Dispatcher()
+bot: Bot = None
 
 
-# ─── Helper: check membership in ALL channels ────────────────────────────────
+# ─── Helper: check membership in ALL channels ─────────────────────────────────
 async def check_all_channels(user_id: int) -> list[dict]:
-    """
-    Returns a list of channels the user has NOT joined yet.
-    Each item: {"title": ..., "username": ..., "invite_link": ...}
-    """
     not_joined = []
     for ch in CHANNELS:
         try:
@@ -44,7 +41,6 @@ async def check_all_channels(user_id: int) -> list[dict]:
                 not_joined.append(ch)
         except TelegramBadRequest as e:
             logger.warning("Could not check channel %s: %s", ch["id"], e)
-            # If bot is not admin or channel not found, skip gracefully
     return not_joined
 
 
@@ -132,6 +128,10 @@ async def callback_check_join(callback: CallbackQuery) -> None:
 
 # ─── Main ────────────────────────────────────────────────────────────────────
 async def main() -> None:
+    global bot
+    session = AiohttpSession(proxy=PROXY_URL)
+    bot = Bot(token=BOT_TOKEN, session=session)
+
     logger.info("Bot is starting...")
     await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
 

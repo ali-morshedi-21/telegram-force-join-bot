@@ -3,7 +3,9 @@
 # ════════════════════════════════════════════════════
 
 # ── توکن ربات (از @BotFather بگیرید) ────────────────
-BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
+BOT_TOKEN = "8896960010:AAEVQ3izK0GDYQO_W4UGC0lqNcoNypD07kI"
+
+PROXY_URL = "socks5://127.0.0.1:10808"
 
 # ── لیست کانال‌هایی که کاربر باید در آن‌ها عضو باشد ─
 #
@@ -16,17 +18,17 @@ BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
 #
 CHANNELS = [
     {
-        "id": "@your_channel_1",       # یا آیدی عددی مثل -1001234567890
-        "username": "@your_channel_1",
+        "id": "@test0212121",       # یا آیدی عددی مثل -1001234567890
+        "username": "@test0212121",
         "title": "کانال اول",
         "invite_link": None,           # اگر کانال خصوصی است لینک را وارد کنید
     },
-    {
-        "id": "@your_channel_2",
-        "username": "@your_channel_2",
-        "title": "کانال دوم",
-        "invite_link": None,
-    },
+    #{
+    #    "id": "@your_channel_2",
+    #    "username": "@your_channel_2",
+    #    "title": "کانال دوم",
+    #    "invite_link": None,
+    #},
     # می‌توانید کانال‌های بیشتری اضافه کنید...
 ]
 
@@ -35,7 +37,7 @@ CHANNELS = [
 #     "files/my_ebook.pdf"
 #     "files/video.mp4"
 #     "files/archive.zip"
-FILE_PATH = "files/your_file.pdf"
+FILE_PATH = "files/download.jpg"
 
 # ── کپشن فایل ────────────────────────────────────────
 FILE_CAPTION = "🎁 فایل شما آماده‌ست! ممنون از عضویتت."
