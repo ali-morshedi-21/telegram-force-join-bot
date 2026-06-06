@@ -14,9 +14,11 @@ from aiogram.types import (
 from aiogram.exceptions import TelegramBadRequest
 from aiogram.client.session.aiohttp import AiohttpSession
 from config import (
-    BOT_TOKEN, CHANNELS, RESPONSES, DEFAULT_RESPONSE, DEFAULT_BUTTONS,
+    BOT_TOKEN, CHANNELS, RESPONSES, DEFAULT_RESPONSE, DEFAULT_BUTTONS,DEEP_LINK_FILES,
     NOT_JOINED_MESSAGE, FIRST_JOIN_MESSAGE, PROXY_URL
 )
+from aiogram.filters import CommandStart
+from aiogram.filters.command import CommandObject 
 
 logging.basicConfig(
     level=logging.INFO,
@@ -138,14 +140,21 @@ async def gate_check(message: Message) -> bool:
 
 # ─── /start ──────────────────────────────────────────────────────────────────
 @dp.message(CommandStart())
-async def cmd_start(message: Message) -> None:
+async def cmd_start(message: Message, command: CommandObject) -> None:
     if not await gate_check(message):
         return
-    # نمایش منو بعد از استارت
+
+    # بررسی deep link
+    deep_arg = command.args  # همون عددی که بعد از ?start= میاد
+    if deep_arg and deep_arg in DEEP_LINK_FILES:
+        item = DEEP_LINK_FILES[deep_arg]
+        await send_response(message.chat.id, item)
+        return
+
+    # رفتار عادی
     item = find_response("start")
     if item:
         await send_response(message.chat.id, item)
-
 
 # ─── پیام‌های متنی ───────────────────────────────────────────────────────────
 @dp.message(F.text)
