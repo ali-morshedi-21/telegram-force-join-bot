@@ -1,0 +1,20 @@
+2026-06-09 00:42:01,406 | INFO | database.db | Database initialized at data/bot.db
+2026-06-09 00:44:52,898 | INFO | database.db | Database initialized at data/bot.db
+2026-06-09 00:44:53,166 | INFO | __main__ | Bot is starting...
+2026-06-09 00:44:53,166 | INFO | aiogram.dispatcher | Start polling
+2026-06-09 00:44:54,125 | INFO | aiogram.dispatcher | Run polling for bot @ozviate_ejbari_bot id=8896960010 - 'عضویت اجباری'
+2026-06-09 00:45:05,905 | INFO | aiogram.event | Update id=509007254 is handled. Duration 1047 ms by bot id=8896960010
+2026-06-09 00:45:09,972 | INFO | aiogram.event | Update id=509007255 is handled. Duration 375 ms by bot id=8896960010
+2026-06-09 00:45:16,238 | INFO | aiogram.event | Update id=509007256 is handled. Duration 483 ms by bot id=8896960010
+2026-06-09 00:45:49,304 | INFO | aiogram.event | Update id=509007257 is handled. Duration 813 ms by bot id=8896960010
+2026-06-09 00:47:23,200 | INFO | aiogram.event | Update id=509007258 is handled. Duration 1219 ms by bot id=8896960010
+2026-06-09 00:47:26,575 | INFO | aiogram.dispatcher | Polling stopped
+2026-06-09 00:47:26,841 | INFO | database.db | Database connection closed
+2026-06-09 00:47:26,842 | INFO | __main__ | Bot stopped.
+2026-06-09 00:47:26,842 | INFO | aiogram.dispatcher | Polling stopped for bot @ozviate_ejbari_bot id=8896960010 - 'عضویت اجباری'
+2026-06-09 00:47:30,841 | INFO | database.db | Database initialized at data/bot.db
+2026-06-09 00:47:31,155 | INFO | __main__ | Bot is starting...
+2026-06-09 00:47:31,156 | INFO | aiogram.dispatcher | Start polling
+2026-06-09 00:47:32,140 | INFO | aiogram.dispatcher | Run polling for bot @ozviate_ejbari_bot id=8896960010 - 'عضویت اجباری'
+2026-06-09 00:47:38,554 | INFO | aiogram.event | Update id=509007259 is handled. Duration 1375 ms by bot id=8896960010
+2026-06-09 00:47:42,913 | INFO | aiogram.event | Update id=509007260 is handled. Duration 640 ms by bot id=8896960010
